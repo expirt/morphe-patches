@@ -80,6 +80,7 @@ public final class Shapes {
     public static boolean locationSourcePatched() { return false; }
     public static boolean proxyPatched() { return false; }
     public static boolean betterOfflinePatched() { return false; }
+    public static boolean offlineExpiryPatched() { return false; }
     public static boolean powerSavingPatched() { return false; }
     public static boolean hideDirectoryPatched() { return false; }
     public static boolean hideAiPatched() { return false; }
@@ -338,6 +339,19 @@ public final class Shapes {
     public static void setBetterOfflineEnabled(Context c, boolean on) {
         prefs(c).edit().putBoolean(KEY_BETTER_OFFLINE, on).commit();
         BETTER_OFFLINE = on && betterOfflinePatched();
+    }
+
+    // ---- Extend offline maps expiration (10 years) ---------------------------
+    // OfflineExpiry updates OfflineManifest.expirationTime and cache mtimes in the background.
+
+    public static final String KEY_OFFLINE_EXPIRY = "offline_expiry";
+
+    public static boolean offlineExpiryEnabled(Context c) {
+        return offlineExpiryPatched() && prefs(c).getBoolean(KEY_OFFLINE_EXPIRY, true);
+    }
+
+    public static void setOfflineExpiryEnabled(Context c, boolean on) {
+        prefs(c).edit().putBoolean(KEY_OFFLINE_EXPIRY, on).commit();
     }
 
     // ---- Location source -----------------------------------------------------
@@ -953,6 +967,7 @@ public final class Shapes {
             if (microgPatched()) MicroG.track(base);
             SavedPlaces.track(base);
             BETTER_OFFLINE = betterOfflineEnabled(base);
+            if (offlineExpiryEnabled(base)) OfflineExpiry.refresh(base);
             NAV_ZOOM_BUTTONS = navZoomEnabled(base);
             refreshPlayLocation(base);
             applyProxy(base);

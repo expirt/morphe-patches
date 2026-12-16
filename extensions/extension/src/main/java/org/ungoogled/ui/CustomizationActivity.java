@@ -148,6 +148,7 @@ public final class CustomizationActivity extends Activity {
         section(body, PAGE_MISC, names(
                 Shapes.navZoomPatched(), "Zoom controls in navigation",
                 Shapes.betterOfflinePatched(), "Better offline maps",
+                Shapes.offlineExpiryPatched(), "Extend offline map expiry (10 years)",
                 Shapes.locationSourcePatched(), "Location source",
                 Shapes.mapRegionPatched(), "Map region",
                 Shapes.proxyPatched(), "Proxy",
@@ -292,6 +293,16 @@ public final class CustomizationActivity extends Activity {
             body.addView(toggleRow("Better offline maps", null, offline));
             // read live by the picker, so no restart
             offline.setOnCheckedChangeListener((CompoundButton b, boolean on) -> Shapes.setBetterOfflineEnabled(this, on));
+        }
+
+        if (Shapes.offlineExpiryPatched()) {
+            Switch expiry = new Switch(this);
+            expiry.setChecked(Shapes.offlineExpiryEnabled(this));
+            body.addView(toggleRow("Extend offline map expiry (10 years)", "Keeps downloaded offline maps valid for 10 years.", expiry));
+            expiry.setOnCheckedChangeListener((CompoundButton b, boolean on) -> {
+                Shapes.setOfflineExpiryEnabled(this, on);
+                if (on) OfflineExpiry.refreshNow(this);
+            });
         }
 
         if (Shapes.locationSourcePatched()) {
