@@ -1,3 +1,9 @@
+## [2.11.0](https://github.com/expirt/morphe-patches/compare/v2.10.4...v2.11.0) (2026-12-16)
+
+### ✨ New Features
+
+* **maps:** add 10-year offline maps expiration patch and upstream sync ([6e0fe38](https://github.com/expirt/morphe-patches/commit/6e0fe3805adbd115780f0d5f3e6456c11783fd67))
+
 ## [2.10.4](https://github.com/bearinmindcat/morphe-patches/compare/v2.10.3...v2.10.4) (2026-11-30)
 
 ### 🐛 Bug Fixes
