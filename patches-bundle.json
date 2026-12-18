@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-18T12:57:58",
-  "description": "## [2.11.1](https://github.com/expirt/morphe-patches/compare/v2.11.0...v2.11.1) (2026-12-18)\n\n### 🐛 Bug Fixes\n\n* **maps:** extend offline region expiration timestamps in UI and expiry checks to 10y ([dfa8ad1](https://github.com/expirt/morphe-patches/commit/dfa8ad1027446626df0189a90e0f2ac1ae80e844))",
-  "download_url": "https://github.com/expirt/morphe-patches/releases/download/v2.11.1/patches-2.11.1.mpp",
+  "created_at": "2026-12-18T13:50:41",
+  "description": "## [2.12.0](https://github.com/expirt/morphe-patches/compare/v2.11.1...v2.12.0) (2026-12-18)\n\n### 🐛 Bug Fixes\n\n* set LSP Extension universal patch default to false ([03c5adb](https://github.com/expirt/morphe-patches/commit/03c5adba6185619c360604fd357c6cce36799d89))\n\n### ✨ New Features\n\n* add LSP Extension patch ([5f513ae](https://github.com/expirt/morphe-patches/commit/5f513ae2c1bee3b44cda1f9e80df0b4e56bc7739))",
+  "download_url": "https://github.com/expirt/morphe-patches/releases/download/v2.12.0/patches-2.12.0.mpp",
   "signature_download_url": "",
-  "version": "2.11.1"
+  "version": "2.12.0"
 }

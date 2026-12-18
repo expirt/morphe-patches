@@ -14,7 +14,7 @@ Select the app you want to patch inside Morphe Manager, follow all instructions 
 ## Patches
 
 <!-- PATCHES_START -->
-> **[v2.11.1](https://github.com/expirt/morphe-patches/releases/tag/v2.11.1)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;270 patches total
+> **[v2.12.0](https://github.com/expirt/morphe-patches/releases/tag/v2.12.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;271 patches total
 <details>
 <summary><img src="docs/icons/pin-google.png" width="20" height="20" align="top"> Google Maps&nbsp;&nbsp;-&gt;&nbsp;&nbsp;<img src="docs/icons/pin-ungoogled.png" width="20" height="20" align="top"> Ungoogled Maps&nbsp;&nbsp;•&nbsp;&nbsp;35 patches</summary>
 <br>
@@ -1347,6 +1347,16 @@ Select the app you want to patch inside Morphe Manager, follow all instructions 
 </details>
 
 </blockquote>
+</details>
+
+<details>
+<summary>🌐 Universal&nbsp;&nbsp;•&nbsp;&nbsp;1 patch</summary>
+<br>
+
+| Patch | Description | Options |
+|----------|----------------|-----------|
+| [LSP Extension](#lsp-extension) | Adds LSPatch's default Level 2 signature bypass manifest marker so the patched app appears in LSPatch Manager without modifying app code. |  |
+
 </details>
 
 Can't find an APK in Morphe Manager? See [where to get each APK](docs/APK-SOURCES.md).

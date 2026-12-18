@@ -1,3 +1,13 @@
+## [2.12.0](https://github.com/expirt/morphe-patches/compare/v2.11.1...v2.12.0) (2026-12-18)
+
+### 🐛 Bug Fixes
+
+* set LSP Extension universal patch default to false ([03c5adb](https://github.com/expirt/morphe-patches/commit/03c5adba6185619c360604fd357c6cce36799d89))
+
+### ✨ New Features
+
+* add LSP Extension patch ([5f513ae](https://github.com/expirt/morphe-patches/commit/5f513ae2c1bee3b44cda1f9e80df0b4e56bc7739))
+
 ## [2.11.1](https://github.com/expirt/morphe-patches/compare/v2.11.0...v2.11.1) (2026-12-18)
 
 ### 🐛 Bug Fixes
