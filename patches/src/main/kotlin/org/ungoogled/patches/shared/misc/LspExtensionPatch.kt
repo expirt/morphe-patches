@@ -11,7 +11,7 @@ private const val DEFAULT_LSPATCH_CONFIG_JSON =
 val lspExtensionPatch = resourcePatch(
     name = "LSP Extension",
     description = "Adds LSPatch's default Level 2 signature bypass manifest marker so the patched app appears in LSPatch Manager without modifying app code.",
-    default = true,
+    default = false,
 ) {
     execute {
         val encodedConfig = Base64.getEncoder()
