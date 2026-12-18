@@ -137,6 +137,7 @@ public final class Shapes {
     /** Off by default, unlike the others: it costs battery. */
     public static volatile boolean HIGH_REFRESH = false;
     public static volatile boolean BETTER_OFFLINE = betterOfflinePatched();
+    public static volatile boolean OFFLINE_EXPIRY = offlineExpiryPatched();
     /** When the speeding chime sounds, one of SpeedAlerts' choices. */
     public static volatile int SPEEDING_CHIME = speedingChimePatched() ? SpeedAlerts.RED : SpeedAlerts.OFF;
 
@@ -352,6 +353,7 @@ public final class Shapes {
 
     public static void setOfflineExpiryEnabled(Context c, boolean on) {
         prefs(c).edit().putBoolean(KEY_OFFLINE_EXPIRY, on).commit();
+        OFFLINE_EXPIRY = on && offlineExpiryPatched();
     }
 
     // ---- Location source -----------------------------------------------------
@@ -967,7 +969,8 @@ public final class Shapes {
             if (microgPatched()) MicroG.track(base);
             SavedPlaces.track(base);
             BETTER_OFFLINE = betterOfflineEnabled(base);
-            if (offlineExpiryEnabled(base)) OfflineExpiry.refresh(base);
+            OFFLINE_EXPIRY = offlineExpiryEnabled(base);
+            if (OFFLINE_EXPIRY) OfflineExpiry.refresh(base);
             NAV_ZOOM_BUTTONS = navZoomEnabled(base);
             refreshPlayLocation(base);
             applyProxy(base);

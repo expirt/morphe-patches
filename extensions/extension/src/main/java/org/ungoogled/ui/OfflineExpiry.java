@@ -16,6 +16,8 @@ import java.util.concurrent.atomic.AtomicBoolean;
 public final class OfflineExpiry {
 
     private static final long TEN_YEARS_MS = 3650L * 24L * 60L * 60L * 1000L;
+    // +9 years (including 3 leap days in 2028/2032/2036) turns Maps' 1-year expiry into 10 years.
+    private static final long ADD_NINE_YEARS_MS = 3288L * 86_400_000L;
     private static final long REFRESH_WINDOW_MS = 30L * 86_400_000L;
     private static final long THROTTLE_MS = 60_000L;
     private static final int MAX_TOUCH_NODES = 500;
@@ -24,6 +26,12 @@ public final class OfflineExpiry {
     private static volatile long lastRunMs = 0L;
 
     private OfflineExpiry() {}
+
+    /** Extends a Maps offline region expiration timestamp (normally +1 year) by +9 years (+10y total). */
+    public static long extendTimestamp(long originalExpiryMs) {
+        if (!Shapes.OFFLINE_EXPIRY || originalExpiryMs <= 0L) return originalExpiryMs;
+        return originalExpiryMs + ADD_NINE_YEARS_MS;
+    }
 
     /** Refreshes expiry in the background at most once per minute while Maps is running. */
     public static void refresh(Context context) {
