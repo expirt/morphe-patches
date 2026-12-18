@@ -1,3 +1,9 @@
+## [2.11.1](https://github.com/expirt/morphe-patches/compare/v2.11.0...v2.11.1) (2026-12-18)
+
+### 🐛 Bug Fixes
+
+* **maps:** extend offline region expiration timestamps in UI and expiry checks to 10y ([dfa8ad1](https://github.com/expirt/morphe-patches/commit/dfa8ad1027446626df0189a90e0f2ac1ae80e844))
+
 ## [2.11.0](https://github.com/expirt/morphe-patches/compare/v2.10.4...v2.11.0) (2026-12-16)
 
 ### ✨ New Features

@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "2.11.0",
+  "version": "2.11.1",
   "patches": [
     {
       "name": "120 refresh rate",
@@ -6186,7 +6186,7 @@
     },
     {
       "name": "Extend offline maps expiration",
-      "description": "Extends downloaded offline map expiration timestamps in OfflineManifest SQLite databases to 10 years and refreshes local offline cache timestamps. Can be turned off on the Customization screen.",
+      "description": "Extends downloaded offline map expiration dates to 10 years (in both the Offline maps UI and Maps' expiration checks) and refreshes local offline cache timestamps. Can be turned off on the Customization screen.",
       "default": true,
       "category": null,
       "dependencies": [
